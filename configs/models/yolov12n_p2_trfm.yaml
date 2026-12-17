@@ -1,0 +1,61 @@
+# YOLOv12n-P2-TRFM
+# YOLOv12 object detection model with P2-P5 outputs for tiny object detection
+
+# Parameters
+nc: 80 # number of classes
+scales:
+  # [depth, width, max_channels]
+  n: [0.50, 0.25, 1024]
+  s: [0.50, 0.50, 1024]
+  m: [0.50, 1.00, 512]
+  l: [1.00, 1.00, 512]
+  x: [1.00, 1.50, 512]
+
+# YOLOv12 backbone
+backbone:
+  # [from, repeats, module, args]
+  - [-1, 1, Conv,  [64, 3, 2]]          # 0-P1/2
+  - [-1, 1, Conv,  [128, 3, 2, 1, 2]]    # 1-P2/4
+  - [-1, 2, C3k2,  [256, False, 0.25]]   # 2-P2/4
+  - [-1, 1, Conv,  [256, 3, 2, 1, 4]]    # 3-P3/8
+  - [-1, 2, C3k2,  [512, False, 0.25]]   # 4-P3/8
+  - [-1, 1, Conv,  [512, 3, 2]]          # 5-P4/16
+  - [-1, 4, A2C2f, [512, True, 4]]       # 6-P4/16
+  - [-1, 1, Conv,  [1024, 3, 2]]         # 7-P5/32
+  - [-1, 4, A2C2f, [1024, True, 1]]      # 8-P5/32
+
+# YOLOv12-P2-TRFM head
+head:
+  # Top-down path: P5 -> P4
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]  # 9
+  - [[-1, 6], 1, Concat, [1]]                    # 10 cat backbone P4
+  - [-1, 2, A2C2f, [512, False, -1]]             # 11 P4/16
+
+  # Top-down path: P4 -> P3
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]  # 12
+  - [[-1, 4], 1, Concat, [1]]                    # 13 cat backbone P3
+  - [-1, 2, A2C2f, [256, False, -1]]             # 14 P3/8
+
+  # New high-resolution path: P3 -> P2
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]  # 15
+  - [[-1, 2], 1, Concat, [1]]                    # 16 cat backbone P2
+  - [-1, 1, TRFM, [128]]                         # 17 TRFM for P2 tiny-object feature recovery
+  - [-1, 2, A2C2f, [256, False, -1]]             # 18 P2/4-small
+
+  # Bottom-up path: P2 -> P3
+  - [-1, 1, Conv, [256, 3, 2]]                   # 19
+  - [[-1, 14], 1, Concat, [1]]                   # 20 cat head P3
+  - [-1, 2, A2C2f, [256, False, -1]]             # 21 P3/8-medium-small
+
+  # Bottom-up path: P3 -> P4
+  - [-1, 1, Conv, [512, 3, 2]]                   # 22
+  - [[-1, 11], 1, Concat, [1]]                   # 23 cat head P4
+  - [-1, 2, A2C2f, [512, False, -1]]             # 24 P4/16-medium
+
+  # Bottom-up path: P4 -> P5
+  - [-1, 1, Conv, [1024, 3, 2]]                  # 25
+  - [[-1, 8], 1, Concat, [1]]                    # 26 cat backbone P5
+  - [-1, 2, C3k2, [1024, True]]                  # 27 P5/32-large
+
+  # Detect on four scales: P2, P3, P4, P5
+  - [[18, 21, 24, 27], 1, Detect, [nc]]          # 28 Detect(P2, P3, P4, P5)

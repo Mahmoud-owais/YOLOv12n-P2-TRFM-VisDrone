@@ -1,0 +1,23 @@
+exp,display,classes,params,params_M,gflops_640,layers
+baseline,YOLOv12n,10,2540046,2.54,6.0,272
+baseline,YOLOv12n,80,2572336,2.572,6.2,272
+trfm,YOLOv12n-TRFM,10,2574962,2.575,6.5,283
+trfm,YOLOv12n-TRFM,80,2607252,2.607,6.6,283
+p2,YOLOv12n-P2,10,2927064,2.927,12.6,327
+p2,YOLOv12n-P2,80,2968752,2.969,13.3,327
+p2_trfm,YOLOv12n-P2-TRFM,10,2936380,2.936,13.1,338
+p2_trfm,YOLOv12n-P2-TRFM,80,2978068,2.978,13.8,338
+yolov8n,YOLOv8n,10,3012798,3.013,8.2,130
+yolov8n,YOLOv8n,80,3157200,3.157,8.9,130
+yolo11n,YOLO11n,10,2591790,2.592,6.4,182
+yolo11n,YOLO11n,80,2624080,2.624,6.6,182
+yolov8n_p2,YOLOv8n-P2,10,2927880,2.928,12.4,161
+yolov8n_p2,YOLOv8n-P2,80,3354144,3.354,17.4,161
+p2_trfm_nocontext,P2-TRFM w/o dilated context branch,10,2936026,2.936,13.1,335
+p2_trfm_nocontext,P2-TRFM w/o dilated context branch,80,2977714,2.978,13.8,335
+p2_trfm_nogate,P2-TRFM w/o spatial gate,10,2936282,2.936,13.1,336
+p2_trfm_nogate,P2-TRFM w/o spatial gate,80,2977970,2.978,13.8,336
+p2_trfm_sumfusion,P2-TRFM with plain-sum fusion,10,2936378,2.936,13.1,337
+p2_trfm_sumfusion,P2-TRFM with plain-sum fusion,80,2978066,2.978,13.8,337
+yolov8n_p2_trfm,YOLOv8n-P2 + TRFM,10,2933356,2.933,12.7,172
+yolov8n_p2_trfm,YOLOv8n-P2 + TRFM,80,3359620,3.36,17.7,172

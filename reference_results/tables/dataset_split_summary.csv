@@ -1,0 +1,4 @@
+split,images,expected_images,boxes,expected_boxes,images_without_label_file,corrupt_images,label_problems,median_box_size_px,share_tiny_lt16px,share_small_lt32px,images_match_manuscript
+train,6471,6471,343204,,0,0,4,26.1,0.26,0.605,True
+val,548,548,38759,38759.0,0,0,0,22.8,0.308,0.686,True
+test,1610,1610,75102,,0,0,0,21.9,0.364,0.677,True

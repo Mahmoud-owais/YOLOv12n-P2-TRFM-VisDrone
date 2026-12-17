@@ -1,0 +1,8 @@
+# Source provenance and modifications
+- The TRFM module was retrieved from the original experiment source. Its SHA-256 is `734768547e787c331920ff8436cfb0758f188a39ec619fb918cbbc8be6e7abf2`, exactly matching the recorded fingerprint in the training configuration.
+- The original Ultralytics version was 8.4.84; the preserved source is in `input/results/yolov12_project/ultralytics`. The nested legacy package, caches, model weights and large dataset archives were excluded.
+- Eleven model YAML files and all 19 training curves are included; the archived result tables preserve reported numerical precision. Private absolute paths in the run argument files, training summary and configuration snapshot were replaced by `<PROJECT_ROOT>`.
+- The public notebook was derived from the original RUN_ALL.ipynb. The setup and model-configuration steps were changed to work from the repository root and preserved YAMLs; the manuscript audit, legacy archive extraction/evaluation and unpublished draft-specific figure checks were excluded. Original scientific core source scripts are retained under provenance/original_notebook_sources/. The training, model definitions, evaluation, Bootstrap and core chart-generation calculations were preserved.
+- The original evaluator uses max_det=300, confidence=0.001 and NMS IoU=0.7. It is not the official VisDrone challenge evaluator; this distinction matters for cross-study claims.
+- The original weights directories were visible but did not expose best.pt files; add verified checkpoints separately when available. The archived training summary preserves the recorded SHA-256 for each best checkpoint.
+- Static validation does not substitute for executing training, evaluation or a GPU smoke test.

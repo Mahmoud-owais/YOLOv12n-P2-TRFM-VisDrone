@@ -1,0 +1,487 @@
+{
+  "created_utc": "2026-10-24T22:55:41+00:00",
+  "mode": "full",
+  "settings": {
+    "use_archive_fork": true,
+    "download_dataset": true,
+    "init_mode": "scratch",
+    "backbone_weights": "<PROJECT_ROOT>/input/weights/yolov12n.pt"
+  },
+  "training": {
+    "batch_size": 16,
+    "nominal_batch": 64,
+    "grad_accum_steps": 4,
+    "effective_batch": 64,
+    "epochs": 150,
+    "max_epochs_full": 150,
+    "patience": 30,
+    "save_period": 10,
+    "imgsz": 640,
+    "workers": 8,
+    "device": "0",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "train_order": [
+      "baseline",
+      "p2_trfm",
+      "p2",
+      "trfm"
+    ],
+    "train_plan": [
+      [
+        "baseline",
+        0
+      ],
+      [
+        "p2_trfm",
+        0
+      ],
+      [
+        "p2",
+        0
+      ],
+      [
+        "trfm",
+        0
+      ],
+      [
+        "baseline",
+        1
+      ],
+      [
+        "p2_trfm",
+        1
+      ],
+      [
+        "p2",
+        1
+      ],
+      [
+        "trfm",
+        1
+      ],
+      [
+        "baseline",
+        2
+      ],
+      [
+        "p2_trfm",
+        2
+      ],
+      [
+        "p2",
+        2
+      ],
+      [
+        "trfm",
+        2
+      ],
+      [
+        "yolov8n",
+        0
+      ],
+      [
+        "yolo11n",
+        0
+      ],
+      [
+        "yolov8n_p2",
+        0
+      ],
+      [
+        "p2_trfm_nocontext",
+        0
+      ],
+      [
+        "p2_trfm_nogate",
+        0
+      ],
+      [
+        "p2_trfm_sumfusion",
+        0
+      ],
+      [
+        "yolov8n_p2_trfm",
+        0
+      ]
+    ],
+    "hyperparameters": {
+      "optimizer": "AdamW",
+      "lr0": 0.001,
+      "lrf": 0.01,
+      "momentum": 0.937,
+      "weight_decay": 0.0005,
+      "warmup_epochs": 3.0,
+      "cos_lr": false,
+      "close_mosaic": 10,
+      "mosaic": 1.0,
+      "mixup": 0.0,
+      "copy_paste": 0.0,
+      "hsv_h": 0.015,
+      "hsv_s": 0.7,
+      "hsv_v": 0.4,
+      "degrees": 0.0,
+      "translate": 0.1,
+      "scale": 0.5,
+      "fliplr": 0.5,
+      "amp": true,
+      "deterministic": true
+    }
+  },
+  "evaluation": {
+    "splits": [
+      "val",
+      "test"
+    ],
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "n_boot": 1000,
+    "n_boot_size": 300,
+    "boot_seed": 12345,
+    "eval_legacy": true,
+    "cm_conf": 0.25,
+    "cm_iou": 0.45,
+    "size_buckets": {
+      "tiny (<16 px)": [
+        0,
+        256
+      ],
+      "small (<32 px)": [
+        0,
+        1024
+      ],
+      "medium (32-96 px)": [
+        1024,
+        9216
+      ],
+      "large (>=96 px)": [
+        9216,
+        1000000000000.0
+      ]
+    }
+  },
+  "experiments": [
+    {
+      "id": "baseline",
+      "display": "YOLOv12n",
+      "yaml_name": "yolov12n.yaml",
+      "p2": false,
+      "trfm": false,
+      "role": "Baseline",
+      "group": "core",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "yaml": "<PROJECT_ROOT>/work/model_cfg/yolov12n.yaml"
+    },
+    {
+      "id": "trfm",
+      "display": "YOLOv12n-TRFM",
+      "yaml_name": "yolov12n_trfm.yaml",
+      "p2": false,
+      "trfm": true,
+      "role": "Ablation: TRFM only",
+      "group": "core",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "yaml": "<PROJECT_ROOT>/work/model_cfg/yolov12n_trfm.yaml"
+    },
+    {
+      "id": "p2",
+      "display": "YOLOv12n-P2",
+      "yaml_name": "yolov12n_p2.yaml",
+      "p2": true,
+      "trfm": false,
+      "role": "Ablation: P2 head only",
+      "group": "core",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "yaml": "<PROJECT_ROOT>/work/model_cfg/yolov12n_p2.yaml"
+    },
+    {
+      "id": "p2_trfm",
+      "display": "YOLOv12n-P2-TRFM",
+      "yaml_name": "yolov12n_p2_trfm.yaml",
+      "p2": true,
+      "trfm": true,
+      "role": "Proposed",
+      "group": "core",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "yaml": "<PROJECT_ROOT>/work/model_cfg/yolov12n_p2_trfm.yaml"
+    },
+    {
+      "id": "yolov8n",
+      "display": "YOLOv8n",
+      "yaml_name": "yolov8n.yaml",
+      "p2": false,
+      "trfm": false,
+      "role": "Comparison detector",
+      "group": "comparison",
+      "seeds": [
+        0
+      ],
+      "yaml": "<PROJECT_ROOT>/work/model_cfg/yolov8n.yaml"
+    },
+    {
+      "id": "yolo11n",
+      "display": "YOLO11n",
+      "yaml_name": "yolo11n.yaml",
+      "p2": false,
+      "trfm": false,
+      "role": "Comparison detector",
+      "group": "comparison",
+      "seeds": [
+        0
+      ],
+      "yaml": "<PROJECT_ROOT>/work/model_cfg/yolo11n.yaml"
+    },
+    {
+      "id": "yolov8n_p2",
+      "display": "YOLOv8n-P2",
+      "yaml_name": "yolov8n-p2.yaml",
+      "p2": true,
+      "trfm": false,
+      "role": "Comparison detector (P2 head)",
+      "group": "comparison",
+      "seeds": [
+        0
+      ],
+      "yaml": "<PROJECT_ROOT>/work/model_cfg/yolov8n-p2.yaml"
+    },
+    {
+      "id": "p2_trfm_nocontext",
+      "display": "P2-TRFM w/o dilated context branch",
+      "yaml_name": "yolov12n_p2_trfm_nocontext.yaml",
+      "p2": true,
+      "trfm": true,
+      "role": "TRFM component ablation",
+      "group": "trfm_components",
+      "seeds": [
+        0
+      ],
+      "yaml": "<PROJECT_ROOT>/work/model_cfg/yolov12n_p2_trfm_nocontext.yaml"
+    },
+    {
+      "id": "p2_trfm_nogate",
+      "display": "P2-TRFM w/o spatial gate",
+      "yaml_name": "yolov12n_p2_trfm_nogate.yaml",
+      "p2": true,
+      "trfm": true,
+      "role": "TRFM component ablation",
+      "group": "trfm_components",
+      "seeds": [
+        0
+      ],
+      "yaml": "<PROJECT_ROOT>/work/model_cfg/yolov12n_p2_trfm_nogate.yaml"
+    },
+    {
+      "id": "p2_trfm_sumfusion",
+      "display": "P2-TRFM with plain-sum fusion",
+      "yaml_name": "yolov12n_p2_trfm_sumfusion.yaml",
+      "p2": true,
+      "trfm": true,
+      "role": "TRFM component ablation",
+      "group": "trfm_components",
+      "seeds": [
+        0
+      ],
+      "yaml": "<PROJECT_ROOT>/work/model_cfg/yolov12n_p2_trfm_sumfusion.yaml"
+    },
+    {
+      "id": "yolov8n_p2_trfm",
+      "display": "YOLOv8n-P2 + TRFM",
+      "yaml_name": "yolov8n-p2-trfm.yaml",
+      "p2": true,
+      "trfm": true,
+      "role": "TRFM as a plug-in on another detector",
+      "group": "plugin",
+      "seeds": [
+        0
+      ],
+      "yaml": "<PROJECT_ROOT>/work/model_cfg/yolov8n-p2-trfm.yaml"
+    }
+  ],
+  "class_names": [
+    "pedestrian",
+    "people",
+    "bicycle",
+    "car",
+    "van",
+    "truck",
+    "tricycle",
+    "awning-tricycle",
+    "bus",
+    "motor"
+  ],
+  "paths": {
+    "pipe_root": "<PROJECT_ROOT>",
+    "input": "<PROJECT_ROOT>/input",
+    "results_input": "<PROJECT_ROOT>/input/results",
+    "work": "<PROJECT_ROOT>/work",
+    "outputs": "<PROJECT_ROOT>/outputs",
+    "logs": "<PROJECT_ROOT>/outputs/logs",
+    "tables": "<PROJECT_ROOT>/outputs/tables",
+    "figures": "<PROJECT_ROOT>/outputs/figures",
+    "reports": "<PROJECT_ROOT>/outputs/reports",
+    "publication": "<PROJECT_ROOT>/outputs/publication",
+    "runs": "<PROJECT_ROOT>/work/runs",
+    "eval": "<PROJECT_ROOT>/work/eval",
+    "model_cfg": "<PROJECT_ROOT>/work/model_cfg",
+    "manuscript_work": "<PROJECT_ROOT>/work/manuscript",
+    "data_cfg": "<PROJECT_ROOT>/work/data",
+    "dataset_root": "/content/VisDrone",
+    "fork_parent": "<PROJECT_ROOT>/input/results/yolov12_project",
+    "manuscript": "<PROJECT_ROOT>/work/manuscript/manuscript.docx",
+    "data_yaml": "<PROJECT_ROOT>/work/data/dataset.yaml"
+  },
+  "versions": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.122+-x86_64-with-glibc2.39",
+    "executable": "/usr/bin/python3",
+    "torch": "2.11.0+cu130",
+    "cuda_available": true,
+    "cuda_build": "13.0",
+    "name": "NVIDIA L4",
+    "memory_gb": 22.0,
+    "cudnn": 92700,
+    "device_used": "0",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0",
+    "PIL": "11.3.0",
+    "yaml": "6.0.3",
+    "openpyxl": "3.1.5",
+    "docx": "1.2.0",
+    "cv2": "4.14.0",
+    "thop": "2.2.3",
+    "ultralytics": "8.4.84",
+    "ultralytics_path": "<PROJECT_ROOT>/input/results/yolov12_project/ultralytics",
+    "trfm_sha256": "734768547e787c331920ff8436cfb0758f188a39ec619fb918cbbc8be6e7abf2"
+  },
+  "legacy_runs": {
+    "legacy_baseline_pretrained": {
+      "folder": "train-4",
+      "exp": "baseline",
+      "display": "YOLOv12n (draft baseline, run train-4)",
+      "used_in_draft": true,
+      "evaluate": true,
+      "note": "Started from the yolov12n.pt weights file; batch 16.",
+      "role": "legacy_baseline_pretrained",
+      "found": true,
+      "dir": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/train-4",
+      "results": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/train-4/results.csv",
+      "args": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/train-4/args.yaml",
+      "best": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/train-4/weights/best.pt",
+      "last": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/train-4/weights/last.pt",
+      "has_weights": true,
+      "epochs_logged": 300,
+      "same_architecture_as_design": false
+    },
+    "legacy_baseline_scratch": {
+      "folder": "yolov12n_baseline",
+      "exp": "baseline",
+      "display": "YOLOv12n (from scratch, not used in draft)",
+      "used_in_draft": false,
+      "evaluate": true,
+      "note": "Random starting weights; batch 16.",
+      "role": "legacy_baseline_scratch",
+      "found": true,
+      "dir": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_baseline",
+      "results": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_baseline/results.csv",
+      "args": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_baseline/args.yaml",
+      "best": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_baseline/weights/best.pt",
+      "last": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_baseline/weights/last.pt",
+      "has_weights": true,
+      "epochs_logged": 300,
+      "same_architecture_as_design": true
+    },
+    "legacy_trfm": {
+      "folder": "yolov12n_trfm",
+      "exp": "trfm",
+      "display": "YOLOv12n-TRFM (draft)",
+      "used_in_draft": true,
+      "evaluate": true,
+      "note": "Random starting weights; batch 16; resumed once at epoch 226.",
+      "role": "legacy_trfm",
+      "found": true,
+      "dir": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_trfm",
+      "results": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_trfm/results.csv",
+      "args": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_trfm/args.yaml",
+      "best": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_trfm/weights/best.pt",
+      "last": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_trfm/weights/last.pt",
+      "has_weights": true,
+      "epochs_logged": 300,
+      "same_architecture_as_design": true
+    },
+    "legacy_p2_trfm": {
+      "folder": "yolov12n_p2_trfm_colab_test-10",
+      "exp": "p2_trfm",
+      "display": "YOLOv12n-P2-TRFM (draft)",
+      "used_in_draft": true,
+      "evaluate": true,
+      "note": "100 epochs on Colab, batch 8, started from an already-trained checkpoint.",
+      "role": "legacy_p2_trfm",
+      "found": true,
+      "dir": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_p2_trfm_colab_test-10",
+      "results": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_p2_trfm_colab_test-10/results.csv",
+      "args": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_p2_trfm_colab_test-10/args.yaml",
+      "best": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_p2_trfm_colab_test-10/weights/best.pt",
+      "last": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_p2_trfm_colab_test-10/weights/last.pt",
+      "has_weights": true,
+      "epochs_logged": 100,
+      "same_architecture_as_design": true
+    },
+    "legacy_smoke_test": {
+      "folder": "yolov12n_trfm_test-3",
+      "exp": "trfm",
+      "display": "5-epoch test run",
+      "used_in_draft": false,
+      "evaluate": false,
+      "note": "Short code test; not a result.",
+      "role": "legacy_smoke_test",
+      "found": true,
+      "dir": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_trfm_test-3",
+      "results": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_trfm_test-3/results.csv",
+      "args": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_trfm_test-3/args.yaml",
+      "best": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_trfm_test-3/weights/best.pt",
+      "last": "<PROJECT_ROOT>/input/results/yolov12n_p2_trfm_colab/yolov12n_trfm_test-3/weights/last.pt",
+      "has_weights": true,
+      "epochs_logged": 5,
+      "same_architecture_as_design": true
+    }
+  },
+  "dataset": {
+    "root": "/content/VisDrone",
+    "yaml": "<PROJECT_ROOT>/work/data/dataset.yaml",
+    "ground_truth_dir": "<PROJECT_ROOT>/work/eval/ground_truth",
+    "images": {
+      "train": 6471,
+      "val": 548,
+      "test": 1610
+    },
+    "boxes": {
+      "train": 343204,
+      "val": 38759,
+      "test": 75102
+    },
+    "label_problems": 4,
+    "duplicate_groups": 3,
+    "conversion_report": {}
+  }
+}

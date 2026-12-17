@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this research software, please cite the accompanying manuscript and this repository."
+title: "YOLO-P2-TRFM-VisDrone: Lightweight Tiny Object Detection in UAV Imagery"
+type: software
+authors:
+  - family-names: Owais
+    given-names: Mahmoud
+  - family-names: Mouhamed
+    given-names: Mourad Raafrat
+version: 1.0.0
+keywords:
+  - tiny object detection
+  - UAV imagery
+  - VisDrone
+  - YOLO
+  - TRFM

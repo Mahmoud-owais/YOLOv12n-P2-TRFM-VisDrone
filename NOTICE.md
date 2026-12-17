@@ -1,0 +1,2 @@
+# Third-party source and publication checklist
+The bundled Ultralytics source includes its upstream AGPL-3.0 notices. The corresponding license text is in LICENSES/AGPL-3.0.txt. Existing source headers have been retained. The investigators should confirm contributor permissions, attribution, and the license for their modifications before public release; no additional copyright grant is made by this packaging step. The VisDrone dataset and model checkpoints are not redistributed in this source bundle.

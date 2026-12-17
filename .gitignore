@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+.env
+*.pt
+*.tar
+*.zip
+*.rar
+/datasets/VisDrone/
+/datasets/*.zip
+/input/weights/
+/work/
+/work_smoke/
+/outputs/
+/outputs_smoke/
+/pipeline_config.json
