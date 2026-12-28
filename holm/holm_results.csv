@@ -1,0 +1,53 @@
+split,metric,comparison,diff_points,ci_low,ci_high,p_raw,p_holm,significant_before,significant_after_holm
+val,mAP50_95,P2 head alone vs baseline,3.05,2.77,3.33,0.002,0.026,yes,yes
+val,mAP50_95,P2 + TRFM (proposed) vs baseline,3.73,3.48,4.01,0.002,0.026,yes,yes
+val,mAP50_95,TRFM added on top of P2,0.68,0.48,0.9,0.002,0.026,yes,yes
+val,mAP50_95,P2 added on top of TRFM,3.41,3.17,3.7,0.002,0.026,yes,yes
+val,mAP50_95,Proposed vs YOLOv8n,2.43,2.15,2.78,0.002,0.026,yes,yes
+val,mAP50_95,Proposed vs YOLO11n,2.83,2.5,3.17,0.002,0.026,yes,yes
+val,mAP50_95,Full TRFM vs plain-sum fusion,0.45,0.16,0.7,0.002,0.026,yes,yes
+val,mAP50_95,TRFM alone vs baseline,0.32,0.1,0.55,0.008,0.048,yes,yes
+val,mAP50_95,Full TRFM vs without dilated context branch,-0.37,-0.67,-0.04,0.034,0.1698,yes,no
+val,mAP50_95,Proposed vs YOLOv8n-P2 + TRFM,-0.33,-0.73,0.02,0.0659,0.2637,no,no
+val,mAP50_95,TRFM added to YOLOv8n-P2,0.2,-0.14,0.61,0.2258,0.6773,no,no
+val,mAP50_95,Full TRFM vs without spatial gate,0.16,-0.1,0.45,0.2478,0.6773,no,no
+val,mAP50_95,Proposed vs YOLOv8n-P2,-0.13,-0.42,0.2,0.4935,0.6773,no,no
+val,mAP50,P2 head alone vs baseline,4.43,4.01,4.86,0.002,0.026,yes,yes
+val,mAP50,P2 + TRFM (proposed) vs baseline,5.57,5.15,6.0,0.002,0.026,yes,yes
+val,mAP50,TRFM added on top of P2,1.14,0.81,1.47,0.002,0.026,yes,yes
+val,mAP50,P2 added on top of TRFM,5.08,4.64,5.53,0.002,0.026,yes,yes
+val,mAP50,Proposed vs YOLOv8n,3.39,2.91,3.88,0.002,0.026,yes,yes
+val,mAP50,Proposed vs YOLO11n,4.43,3.89,4.97,0.002,0.026,yes,yes
+val,mAP50,Full TRFM vs plain-sum fusion,0.67,0.19,1.1,0.004,0.028,yes,yes
+val,mAP50,TRFM alone vs baseline,0.49,0.17,0.79,0.006,0.036,yes,yes
+val,mAP50,Proposed vs YOLOv8n-P2 + TRFM,-0.68,-1.3,-0.16,0.008,0.04,yes,yes
+val,mAP50,Full TRFM vs without spatial gate,0.46,0.05,0.91,0.036,0.1439,yes,no
+val,mAP50,Full TRFM vs without dilated context branch,-0.47,-0.9,0.03,0.0599,0.1798,no,no
+val,mAP50,Proposed vs YOLOv8n-P2,-0.44,-0.9,0.05,0.0919,0.1838,no,no
+val,mAP50,TRFM added to YOLOv8n-P2,0.24,-0.28,0.88,0.3057,0.3057,no,no
+test,mAP50_95,P2 head alone vs baseline,1.56,1.37,1.76,0.002,0.026,yes,yes
+test,mAP50_95,P2 + TRFM (proposed) vs baseline,1.96,1.76,2.18,0.002,0.026,yes,yes
+test,mAP50_95,TRFM added on top of P2,0.39,0.26,0.53,0.002,0.026,yes,yes
+test,mAP50_95,P2 added on top of TRFM,1.84,1.65,2.04,0.002,0.026,yes,yes
+test,mAP50_95,Proposed vs YOLOv8n,1.26,1.03,1.54,0.002,0.026,yes,yes
+test,mAP50_95,Proposed vs YOLO11n,1.34,1.09,1.57,0.002,0.026,yes,yes
+test,mAP50_95,Proposed vs YOLOv8n-P2 + TRFM,-0.41,-0.63,-0.2,0.002,0.026,yes,yes
+test,mAP50_95,TRFM alone vs baseline,0.11,0.01,0.25,0.028,0.1678,yes,no
+test,mAP50_95,Proposed vs YOLOv8n-P2,-0.22,-0.42,0.01,0.0559,0.2797,no,no
+test,mAP50_95,TRFM added to YOLOv8n-P2,0.19,-0.0,0.43,0.0579,0.2797,no,no
+test,mAP50_95,Full TRFM vs without spatial gate,0.17,-0.03,0.38,0.0939,0.2817,no,no
+test,mAP50_95,Full TRFM vs plain-sum fusion,0.1,-0.08,0.3,0.2537,0.5075,no,no
+test,mAP50_95,Full TRFM vs without dilated context branch,-0.05,-0.22,0.12,0.5794,0.5794,no,no
+test,mAP50,P2 head alone vs baseline,2.37,2.06,2.72,0.002,0.026,yes,yes
+test,mAP50,P2 + TRFM (proposed) vs baseline,2.99,2.69,3.35,0.002,0.026,yes,yes
+test,mAP50,TRFM added on top of P2,0.61,0.38,0.83,0.002,0.026,yes,yes
+test,mAP50,P2 added on top of TRFM,2.83,2.48,3.15,0.002,0.026,yes,yes
+test,mAP50,Proposed vs YOLOv8n,1.95,1.55,2.4,0.002,0.026,yes,yes
+test,mAP50,Proposed vs YOLO11n,2.07,1.66,2.44,0.002,0.026,yes,yes
+test,mAP50,Proposed vs YOLOv8n-P2 + TRFM,-0.81,-1.18,-0.43,0.002,0.026,yes,yes
+test,mAP50,Proposed vs YOLOv8n-P2,-0.41,-0.77,-0.05,0.026,0.1558,yes,no
+test,mAP50,TRFM added to YOLOv8n-P2,0.4,-0.0,0.81,0.0539,0.2697,no,no
+test,mAP50,TRFM alone vs baseline,0.16,-0.03,0.4,0.0919,0.3676,no,no
+test,mAP50,Full TRFM vs without spatial gate,0.26,-0.07,0.61,0.1339,0.4016,no,no
+test,mAP50,Full TRFM vs plain-sum fusion,0.19,-0.13,0.52,0.2338,0.4675,no,no
+test,mAP50,Full TRFM vs without dilated context branch,-0.11,-0.39,0.21,0.5135,0.5135,no,no

@@ -1,12 +1,12 @@
 # YOLO-P2-TRFM-VisDrone
 
-Research implementation for **Tiny Object Detection in UAV Imagery with Lightweight YOLO Detectors: The Roles of High-Resolution Heads and Feature Recovery**.
+Research implementation for **Tiny Object Detection in UAV Imagery with Lightweight YOLO Detectors: A Controlled Study of High-Resolution Heads and Feature Recovery**.
 
 Mahmoud Owais and Mourad Raafrat Mouhamed
 
 ## Overview
 
-This repository contains the experiment source, a verified modified Ultralytics 8.4.84 fork, eleven model definitions and the archived outputs of nineteen training runs. The experiments isolate the contributions of a high-resolution P2 prediction head and the Tiny Recovery Fusion Module (TRFM) and assess cross-architecture use on YOLOv8n.
+This repository contains the experiment source, a verified modified Ultralytics 8.4.84 fork, eleven model definitions and the archived outputs of nineteen training runs. The experiments measure the effect of the P2 modification (an added stride-4 prediction head, an added neck level, and a re-routed bottom-up path) and of the Tiny Recovery Fusion Module (TRFM), and test TRFM on YOLOv8n-P2. The three parts of the P2 modification were not tested separately.
 
 ## Reported results
 
@@ -24,6 +24,14 @@ The following values are calculated from the archived independent evaluator outp
 
 Both the built-in Ultralytics and independent evaluator columns are provided in the original tables. For comparison with the manuscript use the stated metric basis; do not mix them. This is a within-study controlled comparison, not a claim of state-of-the-art superiority.
 
+The result tables also contain four rows in the group `legacy`, labelled "draft" or "not used in draft". They come from an earlier draft of the study, were trained under a different recipe, and are not part of the paper. Only the rows in the group `new` are reported.
+
+## Statistical tests
+
+Confidence intervals come from an image-level bootstrap (1,000 resamples, seed 12345; 300 resamples, seed 12346, for the size-resolved AP). `holm/holm_correction.py` applies the Holm correction used in the paper to the archived tables: 13 paired comparisons, separately for each metric and split, with two-sided p = 2(k+1)/(B+1) and B = 1,000. `holm/holm_results.csv` holds the result. To reproduce it (needs pandas and openpyxl):
+
+`python holm/holm_correction.py reference_results/tables`
+
 ## Repository contents
 
 | Path | Purpose |
@@ -35,13 +43,14 @@ Both the built-in Ultralytics and independent evaluator columns are provided in 
 | tools/trfm_variants.py | Original component ablations |
 | reference_results/tables/ | Archived results workbook, AP, paired comparisons, PR/F1, object-size AP and other numerical tables |
 | reference_results/runs/ | 19 original epoch-wise results CSV files and recorded training arguments |
+| holm/ | Holm correction script and results |
 | provenance/ | Recorded settings, environment, source checksum and original scientific source scripts |
 | verify_release.py | Offline static validation |
 | datasets/README.md | Data preparation instructions |
 
 ## Reproduction
 
-1. Clone the repository after it is published or extract this source package. Use Python and a PyTorch/CUDA stack compatible with the recorded environment, preferably Python 3.13.16, PyTorch 2.11.0+cu130, CUDA 13.0 and NVIDIA L4.
+1. Clone the repository. Use Python and a PyTorch/CUDA stack compatible with the recorded environment, preferably Python 3.13.16, PyTorch 2.11.0+cu130, CUDA 13.0 and NVIDIA L4.
 2. Install GPU-compatible PyTorch and torchvision using the official PyTorch installation instructions. From the repository root, install the remaining dependencies:
 
    `python -m pip install -r requirements.txt`
@@ -67,4 +76,4 @@ The dataset, private draft manuscript, old archive runs, caches, and weights are
 
 ## Citation
 
- CITATION.cff and cite the accompanying paper. Add the final DOI and actual repository URL after publication. See NOTICE.md for upstream source attribution and licensing review before making the repository public.
+If you use this code, please cite the accompanying paper; see CITATION.cff. The DOI will be added after publication. NOTICE.md gives the attribution and license of the bundled Ultralytics source.
